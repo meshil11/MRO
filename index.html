@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>قسم التحقيق - المرور</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --page-bg: #f0f2f5;
+            --accent-color: #1a2a3a;
+            --card-bg: #ffffff;
+            --primary-blue: #007bff;
+            --active-glow: #00d2ff;
+            --text-main: #2d3436;
+            --border-color: #dfe6e9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--page-bg); min-height: 100vh; color: var(--text-main); padding-bottom: 140px; }
+
+        /* Header */
+        .app-header { background: var(--card-bg); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--primary-blue); }
+        .app-header h1 { font-size: 1.1rem; color: var(--accent-color); font-weight: 900; }
+        
+        .main-logo-container { text-align: center; margin: 15px 0; }
+        .main-logo { width: 110px; height: auto; transition: transform 0.3s; }
+        .main-logo:hover { transform: scale(1.05); }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; }
+        .page { display: none; animation: slideUp 0.4s ease-out; }
+        .page.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Forms */
+        .form-card { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border: 1px solid var(--border-color); margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem; color: var(--accent-color); }
+        .main-input { width: 100%; padding: 12px; border: 1.5px solid var(--border-color); border-radius: 12px; background: #fafafa; font-size: 1rem; outline: none; transition: 0.3s; }
+        .main-input:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 8px rgba(0,123,255,0.2); }
+        
+        .item-list { background: #f8f9fa; padding: 10px; border-radius: 12px; margin-top: 10px; border: 1px solid #eee; }
+        .list-entry { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px; border-radius: 10px; margin-bottom: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+        .list-entry i { color: #e74c3c; cursor: pointer; padding: 5px; }
+
+        /* Plate Box */
+        .plate-box { background: #2d3436; padding: 15px; border-radius: 15px; margin: 10px 0; display: flex; justify-content: center; gap: 10px; direction: ltr; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5); }
+        .p-input { background: #fff; border: none; border-radius: 8px; text-align: center; font-weight: 900; font-size: 1.3rem; color: #000; }
+        .p-char { width: 45px; height: 45px; }
+        .p-num { width: 100px; height: 45px; }
+
+        /* Buttons - Enhanced Interactivity */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(0.985);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--primary-blue), #0056b3);
+            color: white;
+            height: 45px;
+            margin-top: 5px;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, #0069d9, #004a99);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #27ae60, #219653);
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: linear-gradient(135deg, #4a6572, #34495e);
+        }
+
+        .btn-clear {
+            background: #fff;
+            color: #e74c3c;
+            border: 1.5px solid #e74c3c;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.15);
+        }
+
+        .btn-clear:hover {
+            background: #fef9f9;
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.25);
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+
+        .btn:active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.2);
+            pointer-events: none;
+        }
+
+        /* Action Buttons Row - Responsive & Rounded */
+        .action-buttons-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons-row .btn {
+            flex: 1;
+            min-width: 120px;
+            border-radius: 24px; /* بيضاوية */
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 500px) {
+            .action-buttons-row {
+                flex-direction: column;
+            }
+            .action-buttons-row .btn {
+                width: 100%;
+                max-width: none;
+            }
+        }
+
+        /* Bottom Nav - Grid Layout (2 rows × 3 cols) */
+        .bottom-nav-container {
+            position: fixed;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .bottom-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.12);
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #eee;
+        }
+
+        .nav-item {
+            background: #f8f9fa;
+            border: none;
+            border-radius: 24px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            font-size: 0.6rem;
+            color: #95a5a6;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            min-height: 50px;
+        }
+
+        .nav-item i {
+            font-size: 1.1rem;
+            color: inherit;
+        }
+
+        .nav-item.active {
+            background: var(--primary-blue);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        /* Copyright Footer */
+        .bottom-copyright {
+            text-align: center;
+            font-size: 0.72rem;
+            color: #7f8c8d;
+            width: 100%;
+            padding-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Table */
+        .log-table-wrapper { overflow-x: auto; margin-top: 15px; border-radius: 10px; border: 1px solid #eee; }
+        .log-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; }
+        .log-table th, .log-table td { border: 1px solid #eee; padding: 12px; text-align: right; }
+        .log-table th { background: #f1f2f6; font-weight: 900; }
+
+        /* Print Style */
+        #printArea { display: none; }
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; direction: rtl; padding: 20px; }
+            .print-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #000; padding-bottom: 15px; margin-bottom: 30px; }
+            .print-logo { width: 110px; order: 1; }
+            .print-text { text-align: right; flex: 1; order: 2; padding-right: 20px; }
+            .print-text div { font-size: 12pt; font-weight: bold; margin-bottom: 4px; }
+            .print-table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+            .print-table th, .print-table td { border: 1.5px solid #000; padding: 12px; text-align: right; font-size: 13pt; }
+            .print-table th { background: #d1d1d1 !important; width: 30%; -webkit-print-color-adjust: exact; }
+            .stamp-zone { margin-top: 80px; display: flex; justify-content: space-between; padding: 0 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="printArea"></div>
+
+    <header class="app-header">
+        <h1>قسم التحقيق - المرور</h1>
+    </header>
+
+    <div id="mainLogoSection" class="main-logo-container">
+        <img src="logo.png" class="main-logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1022/1022333.png'">
+    </div>
+
+    <div class="container">
+        <div id="actionPage" class="page active">
+            <div class="form-card">
+                <h2 id="modeTitle" style="color: var(--primary-blue); text-align: center; margin-bottom: 20px; font-weight: 900;">طلب تحديث المستخدم الفعلي</h2>
+                
+                <form id="mainForm">
+                    <div id="personFields" class="input-group">
+                        <label>بيانات المستخدم (الاسم + الهوية 10 أرقام)</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <input type="text" id="uName" class="main-input" placeholder="الاسم الكامل">
+                            <input type="number" id="uID" class="main-input" placeholder="10 أرقام" oninput="if(this.value.length > 10) this.value = this.value.slice(0,10);">
+                        </div>
+                        <button type="button" class="btn btn-add" onclick="addItem('user')"><i class="fas fa-plus-circle"></i> إضافة مستخدم</button>
+                        <div id="usersListUI" class="item-list" style="display:none;"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>بيانات اللوحة (الحروف من اليمين والأرقام 4 فقط)</label>
+                        <div class="plate-box">
+                            <input type="number" id="pNum" class="p-input p-num" placeholder="4 أرقام" oninput="if(this.value.length > 4) this.value = this.value.slice(0,4);">
+                            <input type="text" id="p3" class="p-input p-char" maxlength="1" placeholder="ج">
+                            <input type="text" id="p2" class="p-input p-char" maxlength="1" placeholder="ب">
+                            <input type="text" id="p1" class="p-input p-char" maxlength="1" placeholder="أ">
+                        </div>
+                        <button type="button" class="btn btn-add" onclick="addItem('plate')"><i class="fas fa-car-side"></i> إضافة لوحة</button>
+                        <div id="platesListUI" class="item-list" style="display:none;"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>نوع المركبة</label>
+                        <select id="uVehicle" class="main-input">
+                            <option>خاص</option><option>نقل خاص</option><option>نقل عام</option><option>مؤقت</option><option>دبلوماسي</option><option>معدات ثقيلة</option><option>معدات خفيفة</option><option>حافلة صغيرة خاصة</option><option>حافلة صغيرة عامة</option><option>دراجة آلية</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="input-group"><label>تاريخ الإجراء</label><input type="date" id="uDate" class="main-input"></div>
+                        <div class="input-group"><label>اسم المسؤول</label><select id="uManagerList" class="main-input"></select></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>المستلم (واتساب)</label>
+                        <select id="uReceiverList" class="main-input"></select>
+                    </div>
+
+                    <!-- Action Buttons - Rounded & Responsive -->
+                    <div class="action-buttons-row">
+                        <button type="button" class="btn btn-wa" onclick="executeWA()"><i class="fab fa-whatsapp"></i> إرسال الطلب</button>
+                        <button type="button" class="btn btn-print" onclick="preparePrint()"><i class="fas fa-print"></i> طباعة التقرير</button>
+                        <button type="button" class="btn btn-clear" onclick="resetForm()"><i class="fas fa-sync-alt"></i> مسح النموذج</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="statsPage" class="page">
+            <h2 style="text-align: center; margin-bottom: 20px; font-weight: 900;">إحصائيات النظام</h2>
+            <div id="statsContent" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;"></div>
+        </div>
+
+        <div id="adminLoginPage" class="page">
+            <div class="form-card" style="text-align:center;">
+                <img src="logo.png" style="width:100px; margin-bottom:15px;" onerror="this.style.display='none'">
+                <h2 style="margin-bottom:20px;">دخول لوحة الإدارة</h2>
+                <input type="password" id="adminPassInput" class="main-input" style="text-align:center;" placeholder="أدخل كلمة المرور">
+                <button class="btn btn-wa" onclick="loginAdmin()">تسجيل الدخول</button>
+            </div>
+        </div>
+
+        <div id="adminPanelPage" class="page">
+            <div class="form-card">
+                <h3><i class="fas fa-tools"></i> إعدادات التحكم</h3>
+                <label>تغيير كلمة المرور</label>
+                <div style="display:flex; gap:10px;"><input type="text" id="newSysPass" class="main-input" placeholder="كلمة مرور جديدة"><button class="btn btn-add" onclick="updatePass()" style="width:80px; margin:0;">حفظ</button></div>
+                <hr style="margin:20px 0;">
+                <label>إدارة المسؤولين</label>
+                <div style="display:flex; gap:10px;"><input type="text" id="newManagerName" class="main-input" placeholder="الاسم"><button class="btn btn-add" onclick="manageData('addMan')" style="width:80px; margin:0;">إضافة</button></div>
+                <div id="managersTags" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;"></div>
+                <hr style="margin:20px 0;">
+                <label>إدارة المستلمين</label>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px;"><input type="text" id="newRecName" class="main-input" placeholder="الاسم"><input type="number" id="newRecPhone" class="main-input" placeholder="966..."></div>
+                <button class="btn btn-add" onclick="manageData('addRec')">إضافة مستلم</button>
+                <div id="receiversTags" style="margin-top:10px;"></div>
+            </div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-list-alt"></i> سجل المتابعة والعمليات</h3>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                    <button class="btn" style="background:#2ecc71; color:white;" onclick="exportExcel()"><i class="fas fa-file-excel"></i> تصدير Excel</button>
+                    <button class="btn" style="background:#34495e; color:white;" onclick="printLogTable()"><i class="fas fa-print"></i> طباعة السجل</button>
+                    <button class="btn btn-clear" onclick="manageData('clearLogs')">مسح السجل</button>
+                    <button class="btn" style="background:#f39c12; color:white;" onclick="manageData('clearStats')">تصفير العدادات</button>
+                </div>
+                <div class="log-table-wrapper">
+                    <table class="log-table" id="fullLogTable">
+                        <thead><tr><th>التاريخ والوقت</th><th>الإجراء</th><th>اللوحة</th><th>المسؤول</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <button class="btn" style="background:#555; color:white; margin-top:15px;" onclick="location.reload()">خروج</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Grid Style) -->
+    <div class="bottom-nav-container">
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="navTo('طلب تحديث المستخدم الفعلي', this, true)">
+                <i class="fas fa-user-edit"></i><span>تحديث</span>
+            </button>
+            <button class="nav-item" onclick="navTo('طلب إنزال المستخدم الفعلي (الرجيع)', this, false)">
+                <i class="fas fa-history"></i><span>رجيع</span>
+            </button>
+            <button class="nav-item" onclick="navTo('طلب استفسار عن المستخدم الفعلي (الحالي)', this, false)">
+                <i class="fas fa-id-card"></i><span>مستخدم</span>
+            </button>
+            <button class="nav-item" onclick="navTo('طلب استفسار عن المخالفات المرورية', this, false)">
+                <i class="fas fa-file-invoice-dollar"></i><span>مخالفات</span>
+            </button>
+            <button class="nav-item" onclick="showStats(this)">
+                <i class="fas fa-chart-line"></i><span>إحصائيات</span>
+            </button>
+            <button class="nav-item" onclick="showAdmin(this)">
+                <i class="fas fa-shield-alt"></i><span>إدارة</span>
+            </button>
+        </div>
+        <div class="bottom-copyright">
+            جميع الحقوق محفوظة لقسم التحقيق - المرور © 2025
+        </div>
+    </div>
+
+    <script>
+        // دالة حفظ واستعادة البيانات من الذاكرة المحلية
+        let db = JSON.parse(localStorage.getItem('traffic_master_final_db')) || {
+            stats: { u: 0, r: 0, qm: 0, qv: 0 },
+            logs: [],
+            managers: ["مسؤول المناوبة"],
+            receivers: [{name: "المناوبة", phone: "966500000000"}],
+            pass: "1234"
+        };
+
+        let tempUsers = []; let tempPlates = [];
+
+        function save() { 
+            localStorage.setItem('traffic_master_final_db', JSON.stringify(db)); 
+            sync(); 
+        }
+
+        function addItem(type) {
+            if(type === 'user') {
+                const n = document.getElementById('uName').value; const i = document.getElementById('uID').value;
+                if(!n || i.length !== 10) return alert("يرجى إدخال اسم صحيح ورقم هوية من 10 أرقام");
+                tempUsers.push({n, i}); render('user');
+                document.getElementById('uName').value=''; document.getElementById('uID').value='';
+            } else {
+                const n = document.getElementById('pNum').value; const c1 = document.getElementById('p1').value; const c2 = document.getElementById('p2').value; const c3 = document.getElementById('p3').value;
+                if(!n || !c1 || !c2 || !c3) return alert("يرجى إكمال بيانات اللوحة كاملة");
+                tempPlates.push(`${c1} ${c2} ${c3} - ${n}`);
+                render('plate');
+                document.getElementById('pNum').value=''; document.getElementById('p1').value=''; document.getElementById('p2').value=''; document.getElementById('p3').value='';
+            }
+        }
+
+        function render(type) {
+            const ui = document.getElementById(type === 'user' ? 'usersListUI' : 'platesListUI');
+            const data = type === 'user' ? tempUsers : tempPlates;
+            ui.style.display = data.length ? 'block' : 'none';
+            ui.innerHTML = data.map((d, i) => `<div class="list-entry"><span>${type==='user'? d.n+' ('+d.i+')' : d}</span><i class="fas fa-trash-alt" onclick="removeTemp('${type}',${i})"></i></div>`).join('');
+        }
+
+        function removeTemp(type, i) { if(type==='user') tempUsers.splice(i,1); else tempPlates.splice(i,1); render(type); }
+
+        function executeWA() {
+            if(!tempPlates.length) return alert("يجب إضافة لوحة واحدة على الأقل");
+            const mode = document.getElementById('modeTitle').innerText;
+            const man = document.getElementById('uManagerList').value;
+            const rec = document.getElementById('uReceiverList').value;
+            
+            if(mode.includes('تحديث')) db.stats.u++; else if(mode.includes('إنزال')) db.stats.r++; else if(mode.includes('الحالي')) db.stats.qm++; else db.stats.qv++;
+            db.logs.unshift({t: new Date().toLocaleString('ar-SA'), m: mode, p: tempPlates.join(' | '), s: man});
+            save();
+
+            let msg = `وزارة الحرس الوطني - القطاع الغربي\nقسم التحقيق - المرور\n--------------------------\nالطلب: ${mode}\n--------------------------\n`;
+            if(tempUsers.length) { tempUsers.forEach((u, i) => msg += `المستخدم (${i+1}): ${u.n}\nالهوية: ${u.i}\n`); msg += `--------------------------\n`; }
+            tempPlates.forEach((p, i) => msg += `اللوحة (${i+1}): ${p}\n`);
+            msg += `--------------------------\nالنوع: ${document.getElementById('uVehicle').value}\nالمسؤول: ${man}\nالتاريخ: ${document.getElementById('uDate').value}`;
+            window.open(`https://wa.me/${rec}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function preparePrint() {
+            const mode = document.getElementById('modeTitle').innerText; const man = document.getElementById('uManagerList').value;
+            let rows = `<tr><th>نوع الإجراء</th><td>${mode}</td></tr>`;
+            if(tempUsers.length) rows += `<tr><th>قائمة المستخدمين</th><td>${tempUsers.map(u => `${u.n} (${u.i})`).join('<br>')}</td></tr>`;
+            rows += `<tr><th>قائمة اللوحات</th><td>${tempPlates.join('<br>')}</td></tr><tr><th>نوع المركبة</th><td>${document.getElementById('uVehicle').value}</td></tr><tr><th>التاريخ</th><td>${document.getElementById('uDate').value}</td></tr>`;
+
+            document.getElementById('printArea').innerHTML = `
+                <div class="print-header">
+                    <img src="logo.png" class="print-logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/1022/1022333.png'">
+                    <div class="print-text"><div>وزارة الحرس الوطني</div><div>القطاع الغربي</div><div>قسم التحقيق - المرور</div></div>
+                </div>
+                <table class="print-table">${rows}</table>
+                <div class="stamp-zone">
+                    <div style="text-align:center">توقيع المسؤول<br><b>${man}</b><br><br>__________</div>
+                    <div style="border:2.5px dashed #000; width:110px; height:110px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">الختم الرسمي</div>
+                </div>`;
+            window.print();
+        }
+
+        function sync() {
+            // تحديث القوائم في صفحة الطلبات (مباشرة للمستخدم)
+            document.getElementById('uManagerList').innerHTML = db.managers.map(m => `<option>${m}</option>`).join('');
+            document.getElementById('uReceiverList').innerHTML = db.receivers.map(r => `<option value="${r.phone}">${r.name}</option>`).join('');
+            
+            // تحديث التاغات في صفحة الإدارة
+            document.getElementById('managersTags').innerHTML = db.managers.map((m, i) => `<span class="list-entry" style="display:inline-flex; margin:2px;">${m} <i class="fas fa-times" onclick="removeIdx('man',${i})"></i></span>`).join('');
+            document.getElementById('receiversTags').innerHTML = db.receivers.map((r, i) => `<div class="list-entry"><span>${r.name} (${r.phone})</span> <i class="fas fa-trash" onclick="removeIdx('rec',${i})"></i></div>`).join('');
+            
+            renderLogs();
+        }
+
+        function manageData(type) {
+            let changed = false;
+            if(type === 'addMan') { 
+                const n = document.getElementById('newManagerName').value; 
+                if(n) { 
+                    db.managers.push(n); 
+                    document.getElementById('newManagerName').value = ''; 
+                    changed = true; 
+                }
+            } else if(type === 'addRec') { 
+                const n = document.getElementById('newRecName').value; 
+                const p = document.getElementById('newRecPhone').value; 
+                if(n && p) { 
+                    db.receivers.push({name:n, phone:p}); 
+                    document.getElementById('newRecName').value = ''; 
+                    document.getElementById('newRecPhone').value = ''; 
+                    changed = true; 
+                }
+            } else if(type === 'clearLogs') { 
+                if(confirm("هل أنت متأكد من مسح السجل نهائياً؟")) { 
+                    db.logs = []; 
+                    changed = true; 
+                }
+            } else if(type === 'clearStats') { 
+                if(confirm("هل تريد تصفير العدادات؟")) { 
+                    db.stats = {u:0, r:0, qm:0, qv:0}; 
+                    changed = true; 
+                }
+            }
+            if (changed) save(); // يضمن ظهور التعديل فورًا للمستخدم
+        }
+
+        function removeIdx(type, i) { 
+            if(type==='man') db.managers.splice(i,1); 
+            else db.receivers.splice(i,1); 
+            save(); 
+        }
+
+        function updatePass() { 
+            const p = document.getElementById('newSysPass').value; 
+            if(p) { 
+                db.pass = p; 
+                save(); 
+                alert("تم حفظ الإعدادات بنجاح"); 
+            } 
+        }
+
+        function loginAdmin() { 
+            if(document.getElementById('adminPassInput').value === db.pass) { 
+                document.getElementById('adminLoginPage').classList.remove('active'); 
+                document.getElementById('adminPanelPage').classList.add('active'); 
+                sync(); 
+            } else alert("كلمة المرور غير صحيحة"); 
+        }
+
+        function renderLogs() { 
+            document.querySelector('#fullLogTable tbody').innerHTML = db.logs.map(l => `<tr><td>${l.t}</td><td>${l.m}</td><td>${l.p}</td><td>${l.s}</td></tr>`).join(''); 
+        }
+        
+        function navTo(title, btn, showUser) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('actionPage').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('modeTitle').innerText = title;
+            document.getElementById('personFields').style.display = showUser ? 'block' : 'none';
+            document.getElementById('mainLogoSection').style.display = 'block';
+        }
+
+        function showStats(btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('statsPage').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('mainLogoSection').style.display = 'none';
+            document.getElementById('statsContent').innerHTML = `
+                <div class="form-card" style="text-align:center;"><h3>${db.stats.u}</h3><p>تحديث</p></div>
+                <div class="form-card" style="text-align:center;"><h3>${db.stats.r}</h3><p>رجيع</p></div>
+                <div class="form-card" style="text-align:center;"><h3>${db.stats.qm}</h3><p>مستخدم</p></div>
+                <div class="form-card" style="text-align:center;"><h3>${db.stats.qv}</h3><p>مخالفات</p></div>`;
+        }
+
+        function showAdmin(btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('adminLoginPage').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('mainLogoSection').style.display = 'none';
+        }
+
+        function exportExcel() {
+            let csv = "text/csv;charset=utf-8,\uFEFFالتاريخ,الإجراء,اللوحة,المسؤول\n";
+            db.logs.forEach(l => csv += `${l.t},${l.m},${l.p},${l.s}\n`);
+            window.open(encodeURI(csv));
+        }
+
+        function printLogTable() {
+            const w = window.open('', '', 'height=700,width=900');
+            const tableContent = document.getElementById('fullLogTable').innerHTML;
+            
+            w.document.write(`
+                <html>
+                <head>
+                    <title>طباعة سجل العمليات</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Tajawal', sans-serif; direction: rtl; padding: 30px; line-height: 1.6; }
+                        h2 { text-align: center; color: #1a2a3a; border-bottom: 2px solid #1a2a3a; padding-bottom: 15px; margin-bottom: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        th, td { border: 1px solid #000; padding: 10px; text-align: right; font-size: 10pt; }
+                        th { background-color: #f2f2f2 !important; font-weight: bold; -webkit-print-color-adjust: exact; }
+                        .footer { margin-top: 30px; font-size: 9pt; text-align: left; color: #555; border-top: 1px solid #eee; padding-top: 10px; }
+                    </style>
+                </head>
+                <body onload="window.print()">
+                    <h2>سجل المتابعة والعمليات - قسم التحقيق - المرور</h2>
+                    <table>${tableContent}</table>
+                    <div class="footer">تاريخ الطباعة: ${new Date().toLocaleString('ar-SA')}</div>
+                </body>
+                </html>
+            `);
+            w.document.close();
+        }
+
+        function resetForm() { 
+            if(confirm("مسح محتوى النموذج؟")) { 
+                document.getElementById('mainForm').reset(); 
+                tempUsers = []; 
+                tempPlates = []; 
+                render('user'); 
+                render('plate'); 
+            } 
+        }
+
+        window.onload = () => { 
+            sync(); 
+            document.getElementById('uDate').value = new Date().toISOString().split('T')[0]; 
+        };
+
+        const pInputs = [document.getElementById('p1'), document.getElementById('p2'), document.getElementById('p3'), document.getElementById('pNum')];
+        pInputs.forEach((p, i) => p.oninput = () => { 
+            if(p.value.length >= p.maxLength && i < 3) pInputs[i+1].focus(); 
+        });
+    </script>
+</body>
+</html>
