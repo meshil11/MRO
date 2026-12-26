@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'sa.daw.car'
     compileSdk 35
-    defaultConfig { applicationId 'sa.daw.car'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+    defaultConfig { applicationId 'sa.daw.car'; minSdk 26; targetSdk 34; versionCode 2; versionName '1.1' }
     signingConfigs {
         release {
             def ks = System.getenv('DAW_KEYSTORE')

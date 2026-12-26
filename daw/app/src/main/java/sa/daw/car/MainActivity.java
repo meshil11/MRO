@@ -119,7 +119,7 @@ public class MainActivity extends Activity implements LocationListener {
         int w = getWindow().getDecorView().getWidth(), h = getWindow().getDecorView().getHeight();
         if (w == 0) { w = getResources().getDisplayMetrics().widthPixels; h = getResources().getDisplayMetrics().heightPixels; }
 
-        String state = mode + " " + night + " " + (due >= 0) + " " + w + "x" + h + " " + (forced != null);
+        String state = mode + " " + night + " " + (due >= 0) + " " + w + "x" + h + " " + (forced != null) + " " + (kmh < 8);
         if (!state.equals(shown)) {
             shown = state;
             colors = night ? Palette.NIGHT : Palette.DAY;
@@ -294,8 +294,11 @@ public class MainActivity extends Activity implements LocationListener {
         LinearLayout row = null;
         int cells = 0;
         int max = editable ? perRow * (perRow == 4 ? 2 : 1) : perRow;
+        boolean video = editable && kmh < 8;   // video only while the car is not moving
+        if (video) { row = row(box); cells = 1; cell(row, youtube()); }
         for (String pkg : list) {
             if (cells == max - (editable ? 1 : 0)) break;
+            if (video && pkg.equals(YOUTUBE)) continue;
             Intent launch = pm.getLaunchIntentForPackage(pkg);
             if (launch == null) continue;
             if (cells++ % perRow == 0) row = row(box);
@@ -321,6 +324,22 @@ public class MainActivity extends Activity implements LocationListener {
         }
         while (row != null && row.getChildCount() < perRow) cell(row, new View(this));
         return box;
+    }
+
+    private static final String YOUTUBE = "com.google.android.youtube";
+
+    private View youtube() {
+        TextView b = text(4, 0xFFFFFFFF);
+        b.setText("▶\uFE0E يوتيوب");
+        b.setContentDescription("يوتيوب");
+        b.setBackground(round(0xFFC4302B));
+        b.setOnClickListener(v -> {
+            Intent i = getPackageManager().getLaunchIntentForPackage(YOUTUBE);
+            if (i == null) i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://m.youtube.com"));
+            try { startActivity(i); }
+            catch (ActivityNotFoundException e) { Toast.makeText(this, "ما فيه تطبيق يوتيوب ولا متصفح", Toast.LENGTH_LONG).show(); }
+        });
+        return b;
     }
 
     private LinearLayout row(LinearLayout box) {

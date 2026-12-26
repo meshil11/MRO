@@ -26,6 +26,19 @@ public class ScreenTest {
     @Test public void tall() throws Exception { run("w800dp-h1280dp-port-mdpi", "tall"); }
     @Test public void small() throws Exception { run("w800dp-h480dp-land-mdpi", "small"); }
 
+    @Test public void youtubeOnlyWhileStopped() {
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        ShadowLooper.idleMainLooper();
+        assertTrue(find(a.findViewById(android.R.id.content), "يوتيوب") != null);
+        android.location.Location l = new android.location.Location("gps");
+        l.setSpeed(20); l.setTime(System.currentTimeMillis()); l.setLatitude(24.7); l.setLongitude(46.7);
+        a.onLocationChanged(l);
+        TextView chip = find(a.findViewById(android.R.id.content), "•");
+        chip.performClick();   // forcing "parked" by hand must not bring video back
+        ShadowLooper.idleMainLooper();
+        assertTrue(find(a.findViewById(android.R.id.content), "يوتيوب") == null);
+    }
+
     private void run(String screen, String name) throws Exception {
         RuntimeEnvironment.setQualifiers(screen);
         MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
