@@ -126,7 +126,7 @@ public class MainActivity extends Activity implements LocationListener {
             build(mode, w, h, due >= 0);
         }
 
-        Locale ar = new Locale("ar", "SA");
+        Locale ar = Locale.forLanguageTag("ar-SA-u-nu-latn-ca-gregory");
         set(speed, String.valueOf(Math.round(kmh)));
         set(clock, new SimpleDateFormat("h:mm", Locale.US).format(c.getTime()));
         set(date, new SimpleDateFormat("EEEE d MMMM", ar).format(c.getTime()) + "  •  "
@@ -211,7 +211,7 @@ public class MainActivity extends Activity implements LocationListener {
             }
         }
         if (mode == Modes.Mode.PARKED) add(root, apps(wide ? 7 : 4, true), -1, wide ? unit * 22 : -2);
-        else if (mode == Modes.Mode.DRIVING) add(root, apps(4, false), -1, unit * 14);
+        else if (mode == Modes.Mode.DRIVING && !pinned().isEmpty()) add(root, apps(4, false), -1, unit * 14);
         setContentView(root);
     }
 

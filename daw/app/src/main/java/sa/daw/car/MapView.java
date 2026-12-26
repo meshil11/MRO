@@ -15,9 +15,9 @@ import java.util.concurrent.Executors;
 /** Small north-up OpenStreetMap view that follows the car. Tiles are cached on disk. */
 final class MapView extends View {
     private static final int ZOOM = 16, TILE = 256;
-    private final LruCache<String, Bitmap> memory = new LruCache<>(48);
-    private final Set<String> loading = new HashSet<>();
-    private final ExecutorService pool = Executors.newFixedThreadPool(2);
+    private static final LruCache<String, Bitmap> memory = new LruCache<>(48);
+    private static final Set<String> loading = new HashSet<>();
+    private static final ExecutorService pool = Executors.newFixedThreadPool(2);
     private final Paint tilePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private double lat = 24.7136, lon = 46.6753;
