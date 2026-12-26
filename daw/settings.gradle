@@ -1,0 +1,4 @@
+pluginManagement { repositories { maven { url 'https://maven.google.com' }; mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { maven { url 'https://maven.google.com' }; mavenCentral() } }
+rootProject.name = 'daw'
+include ':app'

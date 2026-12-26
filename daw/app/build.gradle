@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'sa.daw.car'
+    compileSdk 35
+    defaultConfig { applicationId 'sa.daw.car'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs {
+        release {
+            def ks = System.getenv('DAW_KEYSTORE')
+            if (ks) { storeFile file(ks); storePassword System.getenv('DAW_KEYPASS'); keyAlias 'daw'; keyPassword System.getenv('DAW_KEYPASS') }
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true; all { systemProperty 'shots', System.getenv('DAW_SHOTS') ?: '' } } }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
